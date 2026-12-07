@@ -82,8 +82,19 @@ test('전체 초청과 비교 대상 초청은 문서마다 같은 기준으로 
  const md=finalPortfolioReport(),readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
  for(const s of [md,readme]){
   for(const n of [h.total,h.invited,h.hold,h.selected])assert.ok(s.includes(n+'명'),n);
-  // 현장 수용량으로 240명을 말하는 문장은 비교 대상 210명도 함께 밝힌다
-  const cap=s.split(/(?<=다.)s/).filter(x=>x.includes('초청 '+h.total+'명')&&x.includes('수용량'));
-  assert.ok(cap.length>0);for(const line of cap)assert.ok(line.includes(h.invited+'명'),line);
+ }
+ const savedPlan=readFileSync(new URL('../docs/PROJECT-PLAN.md',import.meta.url),'utf8');
+ const sections=[
+  [readme,'**비교군:**'],
+  ...[md,savedPlan].flatMap(plan=>[
+   [plan,'- **초청 수는 그대로 두고 선정 범위를 넓힙니다.**'],
+   [plan,'- 비교군을 두어도 회차당 전체 초청 정원은'],
+  ]),
+ ];
+ for(const [document,start] of sections){
+  const matches=document.split(/\r?\n/).filter(line=>line.startsWith(start));
+  assert.equal(matches.length,1,start);
+  assert.ok(matches[0].includes(h.total+'명'),start+' 전체 초청');
+  assert.ok(matches[0].includes(h.invited+'명'),start+' 비교 대상 초청');
  }
 });
