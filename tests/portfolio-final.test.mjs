@@ -74,3 +74,27 @@ test("3회차 조기 종료 경계는 O'Brien-Fleming 값이고 필요한 행사
  assert.ok(readme.includes('docs/PROJECT-PLAN.md#판단까지-기다리는-동안의-운영-규칙'));
  for(const s of [md,html,readme])for(const c of ['·','→'])assert.ok(!s.includes(c),c);
 });
+
+test('전체 초청과 비교 대상 초청은 문서마다 같은 기준으로 설명한다',()=>{
+ const h=holdout,ex=h.excluded.reduce((n,x)=>n+x.invited,0);
+ // 전체 초청 240명 = 비교 대상 초청 210명 + 비교에서 뺀 크리에이터 30명, 선정 300명 = 210명 + 미초청 90명
+ assert.equal(h.invited+ex,h.total);assert.equal(h.invited+h.hold,h.selected);
+ const md=finalPortfolioReport(),readme=readFileSync(new URL('../README.md',import.meta.url),'utf8');
+ for(const s of [md,readme]){
+  for(const n of [h.total,h.invited,h.hold,h.selected])assert.ok(s.includes(n+'명'),n);
+ }
+ const savedPlan=readFileSync(new URL('../docs/PROJECT-PLAN.md',import.meta.url),'utf8');
+ const sections=[
+  [readme,'**비교군:**'],
+  ...[md,savedPlan].flatMap(plan=>[
+   [plan,'- **초청 수는 그대로 두고 선정 범위를 넓힙니다.**'],
+   [plan,'- 비교군을 두어도 회차당 전체 초청 정원은'],
+  ]),
+ ];
+ for(const [document,start] of sections){
+  const matches=document.split(/\r?\n/).filter(line=>line.startsWith(start));
+  assert.equal(matches.length,1,start);
+  assert.ok(matches[0].includes(h.total+'명'),start+' 전체 초청');
+  assert.ok(matches[0].includes(h.invited+'명'),start+' 비교 대상 초청');
+ }
+});
