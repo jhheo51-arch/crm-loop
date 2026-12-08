@@ -66,6 +66,21 @@ export function run(customers = cohort) {
 }
 
 export const columns = ['가상 고객', '품목 일치', '최초 배정', '첫날', '7일째', '14일째', '14일째 구매 상태'];
+// 배정과 계산 원본은 보존하고 화면과 내보내기에 같은 표시 값을 사용합니다.
+export function stoppedOnDay7(row) {
+  return row[2] === '발송군' && row[3].startsWith('모의 발송 / ') && row[4].startsWith('미발송 / ');
+}
+export function operatingRows(rows, filter = 'all') {
+  return rows.filter(row => filter !== 'day7' || stoppedOnDay7(row)).map(row => row.map((value, index) => {
+    if (index === 2 && value === '진입 제외') return '최초 제외';
+    if (index < 3 || index > 5 || !value.startsWith('미발송 / ')) return value;
+    const label = row[2] === '진입 제외' ? '최초 제외'
+      : row[2] === '미발송 비교군' ? '비교군 미발송'
+      : index === 3 ? '첫날 중단'
+      : row[index - 1].startsWith('미발송 / ') ? '후속 중단 유지' : '후속 중단';
+    return label + value.slice('미발송'.length);
+  }));
+}
 export function csv(rows) {
   return '\uFEFF' + [columns, ...rows].map(row => row.map(value => '"' + value.replaceAll('"', '""') + '"').join(',')).join('\r\n');
 }
