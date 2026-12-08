@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문화축제 연계 모의 캠페인 | CRM LOOP</title><link rel="stylesheet" href="/revisit.css"><link rel="stylesheet" href="/festival.css"></head>
+<body><main><nav aria-label="주요 화면"><a href="/">CRM LOOP 홈</a><a href="/revisit.html">재방문 운영표</a></nav>
+<header><p class="eyebrow">CRM LOOP / 지역 행사 활용</p><h1>방문할 이유를 골라보세요</h1><p>공공데이터의 행사와 가상 고객의 관심 지역을 연결합니다.<br>안내 가능한 고객과 이유를 확인하고 모의 캠페인 한 회차를 저장하세요.</p></header>
+<aside class="notice"><strong>실제 행사 정보 + 가상 고객 26명</strong><p>실제 발송은 없습니다. 기존 재방문 실험과 분리된 연습이며 최초 배정과 성과에는 반영하지 않습니다. 고객 기준일은 2026-12-08입니다. 관심 지역과 최근 연락일은 가상 설정이며, 알려진 동의 철회와 관찰 미완료 상태는 유지합니다.</p><p id="source-info"></p><a href="https://www.data.go.kr/data/15013104/standard.do" target="_blank" rel="noopener">전국문화축제표준데이터 원본 열기</a></aside>
+<div class="workspace"><section class="picker" aria-labelledby="pick-title"><h2 id="pick-title">1. 행사 선택</h2>
+<label for="send-date">모의 안내일</label><input id="send-date" type="date" min="2026-12-08" required>
+<label for="query">행사명 또는 지역 검색</label><input id="query" type="search" placeholder="예: 거제, 마포, 불꽃">
+<label class="check"><input id="include-ended" type="checkbox"> 종료된 행사도 보기</label>
+<p id="event-count" role="status"></p><label for="festival-select">행사 목록</label><select id="festival-select"><option value="">행사를 선택하세요</option></select>
+<p>안내일 기준 아직 끝나지 않은 행사를 먼저 보여줍니다. 30일보다 먼 일정은 보류됩니다.</p>
+</section><section class="event-panel" aria-labelledby="event-title"><h2 id="event-title">행사를 고르면 상세 정보가 열립니다</h2><div id="event-detail"></div>
+<label class="check"><input id="confirmed" type="checkbox" disabled> 모의 검수: 행사 일정과 장소가 유효하다고 가정합니다</label><p>원본은 분기 갱신 자료입니다. 실제 운영에서는 주최 측의 최신 일정 확인이 필요합니다. 자료 기준일이 120일을 넘으면 검수 선택과 관계없이 보류합니다.</p></section></div>
+<section id="review" hidden><h2>2. 고객별 안내 가능 여부</h2><p>관심 지역은 행사 주소의 시도와 시군구가 정확히 일치해야 합니다. 최근 7일 접촉은 안내일을 포함하고 7일 전은 제외하며 최대 2회입니다. 동일 행사에 이미 모의 안내한 고객은 다시 안내하지 않습니다.</p><div id="totals" class="totals" role="status"></div><div id="customer-table"></div>
+<form id="campaign-form"><h2>3. 모의 캠페인 저장</h2><label for="campaign-reason">이 행사를 고른 이유</label><textarea id="campaign-reason" required rows="3" maxlength="1500"></textarea><label for="campaign-message">모의 안내 문구</label><textarea id="campaign-message" required rows="4" maxlength="2000"></textarea><p>안내 가능 고객만 모의 안내 대상으로 기록합니다. 제외와 보류 고객의 이유도 함께 보관합니다.</p><button id="campaign-save">모의 캠페인 저장</button></form></section>
+<p id="campaign-status" role="status"></p><section><h2>저장한 캠페인</h2><p>같은 브라우저에서 다시 확인할 수 있습니다. 행사 정보, 기준과 고객별 판단은 저장 당시 값으로 보관합니다.</p><div id="history"></div></section>
+</main><script type="module" src="/festival-ui.js"></script></body></html>
