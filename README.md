@@ -1,5 +1,7 @@
 # CRM LOOP
 
+[26행 운영표 기준 CSV 바로 받기](https://raw.githubusercontent.com/jhheo51-arch/crm-loop/main/public/downloads/CRM-LOOP-revisit-round-1-20261208-v1.csv) — [공개 재방문 체험](https://jaehyeokheo.com/crm-revisit/revisit)의 가상 1회차 기록입니다. 고객별 최초 배정과 첫날, 7일째, 14일째 처리 이유를 대조할 수 있습니다.
+
 ## 문화축제 연계 모의 캠페인
 
 CRM 마케터가 행사를 고른 뒤 관심 지역, 수신 동의와 최근 접촉을 함께 확인할 수 있도록 [문화축제 모의 캠페인](docs/FESTIVAL-CAMPAIGN.md)을 추가했습니다. `npm start` 후 [행사 선택 화면](http://127.0.0.1:4318/festival.html)에서 공공데이터 행사를 고르고 고객별 안내 가능 여부와 이유를 확인하세요. 선정 이유와 모의 안내 문구를 입력하면 당시 행사 정보와 가상 고객 26명의 판단이 브라우저에 저장됩니다. 같은 행사에 이미 모의 안내한 고객은 재안내에서 제외됩니다.
