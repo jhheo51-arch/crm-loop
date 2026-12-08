@@ -18,6 +18,7 @@ document.querySelector('#run').onclick = () => {
   const totals = ['발송군','미발송 비교군','진입 제외'].map(group => group + ' ' + rows.filter(row => row[2] === group).length + '명');
   document.querySelector('#status').textContent = '1회차 완료. ' + totals.join(', ');
   document.querySelector('#result').hidden = false;
+  document.querySelector('#followup').hidden = false;
   document.querySelector('#save').disabled = false;
 };
 document.querySelector('#save').onclick = () => {
