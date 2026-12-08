@@ -60,7 +60,6 @@ export function run(customers = cohort) {
       history.push(day);
       return '모의 발송 / ' + ['신상품과 재입고 안내', '무반응으로 연관 품목 추천', '무반응으로 선호 갱신 안내'][i];
     });
-    if (c.id === 'DEMO-01') steps[1] += ' (검증용 변경)';
     const outcome = reason ? '집계 제외' : c.purchase <= 14 ? '재구매 관찰' : '관찰 중';
     return [c.id, c.match ? '일치' : '불일치', group, ...steps, outcome];
   });
