@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import { csv, run } from '../public/revisit.js';
 
@@ -17,6 +19,13 @@ test('재방문 한 회차의 26행 CSV가 README 기준 파일과 바이트 단
   assert.equal(rows.length, 26);
   assert.equal(new Set(rows.map(row => row[0])).size, 26);
   const generated = Buffer.from(csv(rows), 'utf8');
-  assert.ok(generated.equals(reference), '모의 회차 CSV와 README 기준 파일의 바이트가 다릅니다.');
+  if (!generated.equals(reference)) {
+    const command = process.platform === 'win32' ? 'python' : 'python3';
+    const diff = spawnSync(command, ['scripts/diff_revisit_csv.py', path], {
+      cwd: fileURLToPath(root), input: generated, encoding: 'utf8',
+    });
+    const detail = diff.stdout?.trim() || diff.stderr?.trim() || diff.error?.message;
+    assert.fail(`모의 회차 CSV와 README 기준 파일의 바이트가 다릅니다.\n${detail}`);
+  }
   t.diagnostic(`일치: 고객 ${rows.length}명, ${generated.length}바이트`);
 });
