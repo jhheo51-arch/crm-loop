@@ -3,5 +3,18 @@
 <link rel="stylesheet" href="./revisit.css"></head><body><main><a href="/">CRM LOOP 홈</a><h1>재방문 캠페인 운영표</h1><p>가상 고객 26명으로 한 회차를 연습합니다. 첫날, 7일째, 14일째에 누구에게 어떤 안내를 보낼지 확인하세요. 실제 이메일은 발송하지 않습니다.</p>
 <div class="actions"><button id="run">가상 회차 실행</button><button id="save" disabled>운영표 CSV 저장</button></div>
 <p id="status" role="status">실행하면 고객별 배정과 발송 또는 제외 이유가 표시됩니다.</p>
-<section id="result" hidden><h2>고객별 처리 내역</h2><p>품목 일치 여부별로 적격 고객을 발송군과 미발송 비교군에 7 대 3으로 배정했습니다. 같은 가상 회차는 다시 실행해도 배정이 유지됩니다. 구매 관찰 기준일은 14일째이며, 90일 성과는 아직 확정할 수 없습니다.</p><div class="table-wrap" tabindex="0" role="region" aria-label="고객별 운영표, 좁은 화면에서는 좌우로 이동"><table><caption>가상 재방문 캠페인 1회차</caption><thead></thead><tbody></tbody></table></div></section></main>
-<script type="module" src="./revisit-ui.js"></script></body></html>
+<section id="result" hidden><h2>고객별 처리 내역</h2><p>품목 일치 여부별로 적격 고객을 발송군과 미발송 비교군에 7 대 3으로 배정했습니다. 같은 가상 회차는 다시 실행해도 배정이 유지됩니다. 구매 관찰 기준일은 14일째이며, 90일 성과는 아직 확정할 수 없습니다.</p><div class="table-wrap" tabindex="0" role="region" aria-label="고객별 운영표, 좁은 화면에서는 좌우로 이동"><table><caption>가상 재방문 캠페인 1회차</caption><thead></thead><tbody></tbody></table></div></section><section id="followup" hidden>
+<h2>90일 재구매와 수신거부 관찰</h2>
+<p>동일한 가상 고객 26명과 최초 배정을 사용합니다. 진입 제외 6명은 결과 비교에서 제외합니다. 선택한 시점까지 확인된 사건만 집계하며, 여러 번 구매해도 고객은 한 명으로 셉니다.</p>
+<label for="observation-day">관찰 시점</label><select id="observation-day"><option value="14">14일째</option><option value="45">45일째</option><option value="90">90일째</option></select>
+<p>가상 자료에서 일부 고객의 마지막 관찰은 30~60일째입니다. 재구매가 확인됐어도 90일까지 계속 관찰하며, 미관찰을 실패로 처리하지 않습니다. 누적 사건 수는 현재까지의 관측이며 최초 배정군 전체의 90일 관찰이 끝나야 최종 비율을 확정합니다.</p>
+<div id="followup-summary"></div>
+<details><summary>26명의 관찰 종료일과 사건 확인</summary><div id="followup-customers"></div></details>
+<form id="followup-form"><h3>다음 회차 판단</h3><p>가상 소표본을 이용한 판단 연습입니다. 관찰 중인 고객 수와 수신거부도 함께 검토하세요.</p>
+<label for="decision-choice">판단</label><select id="decision-choice" required><option value="">선택하세요</option><option>확대</option><option>더 기다림</option></select>
+<label for="decision-reason">판단 이유</label><textarea id="decision-reason" rows="3" maxlength="1500" required></textarea>
+<label for="decision-condition">다시 판단할 조건</label><textarea id="decision-condition" rows="2" maxlength="800" required></textarea>
+<button>판단 저장</button><p id="decision-status" role="status"></p></form>
+<h3>저장한 판단과 당시 집계</h3><div id="decisions"></div>
+</section></main>
+<script type="module" src="./revisit-ui.js"></script><script type="module" src="./revisit-followup-ui.js"></script></body></html>
